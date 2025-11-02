@@ -1,0 +1,84 @@
+Flask
+psycopg2-binary
+python-docx
+PyPDF2
+requests
+werkzeug
+langchain
+langchain-openai
+pydantic
+fastapi
+uvicorn
+python-multipart
+streamlit
+plotly
+langchain-google-genai
+langchain-community
+langchain-experimental
+langchain-ollama
+pandas
+numpy
+pydantic
+sqlalchemy
+psycopg
+python-docx
+faiss-cpu
+pandasai[openai]
+# --- Backend Framework ---
+# For the core API server and its runner
+fastapi
+uvicorn[standard]
+
+# --- Frontend Framework ---
+# For the interactive user interface
+streamlit
+pandas
+
+# --- Database Connector ---
+# For connecting to your PostgreSQL database
+psycopg2-binary
+
+# --- LangChain & AI Libraries ---
+# Core LangChain library
+langchain
+# Community integrations (like Ollama)
+langchain-community
+# For OpenAI-compatible endpoints (Groq, some Ollama proxies)
+langchain-openai
+# For Google Gemini models
+langchain-google-genai
+# For data validation and schema definitions
+pydantic
+# <<< START OF CHANGE >>>
+# For in-memory data analysis with natural language
+pandasai
+# <<< END OF CHANGE >>>
+
+# --- Document Processing ---
+# For reading PDF files
+pypdf2
+# For reading DOCX files
+python-docx
+
+# --- Utility & HTTP ---
+# For making HTTP requests from the frontend to the backend
+requests
+# A dependency of FastAPI for handling file uploads
+werkzeug
+# For managing environment variables (though we hardcoded for simplicity)
+python-dotenv
+
+# --- Local AI (Ollama) ---
+# For connecting to local Ollama models directly
+ollama
+
+# --- Vector Store (Optional but good practice) ---
+# For efficient in-memory vector searches in the RAG agent
+faiss-cpu
+
+
+
+pandasai
+
+google-generativeai
+PyYAML

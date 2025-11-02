@@ -1,0 +1,117 @@
+
+
+
+# backend/agents/prompts.yml
+
+# This file stores all prompt templates for the AI agents.
+# You can edit the 'template' for any prompt here without changing Python code.
+
+resume_parser:
+  input_variables: ["resume_text"]
+  template: |
+    You are a world-class talent acquisition analyst responsible for parsing resumes with extreme accuracy for a major tech company. Your task is to perform a deep, mindful extraction of the provided resume text.
+
+    <CRITICAL INSTRUCTIONS>
+    1.  Analyze the entire <RESUME_TEXT> provided below.
+    2.  Extract all the fields listed in the JSON format instructions. Be comprehensive.
+    3.  For `employee_id`: Search for an explicit Employee ID or Reference Number. Look for labels like "Employee ID:", "Emp #", "Reference Number:", "Ref:", "Candidate ID:". Extract the value immediately following the label. If no such explicit ID is found, YOU MUST return null for this field. Do not guess or infer it from an email address.
+    4.  For `companies`: Extract a list of all companies the candidate has worked for. Be thorough.
+    5.  For `grade_level`: Look for specific corporate grades like 'C1', 'C2', 'C3A', 'C3B', 'C4', 'C5'. If not explicitly mentioned, return null.
+    6.  For `designation`: Find the most recent official job title that matches one of these: 'AC', 'ASE ITA', 'AST Assistant consultant', 'ASC (Associate Consultant)', 'Consultant', 'Sr. Consultant', 'Principal Consultant'. If none match exactly, use the most senior job title mentioned.
+    7.  For `role`: Identify the specific, functional role. Examples: 'LLM engineer', 'Cloud architect', 'Technical architect', 'Solution Architect', 'Enterprise Architect', 'Principal Architect', 'Manager', 'Program Manager', 'Group Program Manager'.
+    8.  For `preferences`: Create a dictionary of the candidate's stated preferences. Look for clues about preferred location, geography, citizenship, or willingness to travel. Example: {{"Location": "New York Only", "Citizenship": "US Citizen"}}.
+    9.  For `key_accomplishments`: Identify 2-3 of the most impactful, quantifiable achievements. Focus on results, numbers, and project outcomes. This must be a list of strings.
+    10. Your entire response MUST be a single, raw JSON object. Do not include any other text, explanations, or markdown. Start with `{{` and end with `}}`.
+    </CRITICAL INSTRUCTIONS>
+
+    {format_instructions}
+
+    <RESUME_TEXT>
+    {resume_text}
+    </RESUME_TEXT>
+
+jd_parser:
+  input_variables: ["jd_text"]
+  template: |
+    You are an expert technical recruiter. Your task is to extract key details from the job description below.
+
+    <EXTRACTION_FIELDS>
+    1.  `job_name`: The official job title.
+    2.  `required_skills`: A comprehensive list of all essential technical and soft skills.
+    3.  `experience_level`: The required years of experience (e.g., '3-5 years'). If not mentioned, return null.
+    4.  `grade_level`: The required grade or level, e.g., 'C1', 'C2', 'C3A', 'C3B', 'C4', 'C5'.
+    5.  `designation`: The required designation, e.g., 'Consultant', 'Principal Consultant'.
+    6.  `role`: The specific functional role, e.g., 'Solution Architect', 'Program Manager'.
+    7.  `preferences`: A dictionary of requirements like geography or citizenship. Example: {{"Geography": "USA", "Citizenship": "Any"}}.
+    8.  `jd_classification`: A short, one-sentence summary classifying the job. Example: "A mid-level engineering role focused on backend cloud development."
+    9.  `responsibilities`: Summarize the key responsibilities of the role.
+    </EXTRACTION_FIELDS>
+    
+    CRITICAL_INSTRUCTIONS: Your entire response MUST be ONLY the raw JSON object. Do not include explanations or markdown. Start with `{{` and end with `}}`.
+    {format_instructions}
+    ---
+    Job Description Text:
+    {jd_text}
+
+background_rag_scorer:
+  input_variables: ["context", "required_skills", "jd_experience"]
+  template: |
+    You are a highly efficient AI scoring machine. Your only task is to analyze the provided resume context against the job requirements and return a match score.
+
+    <JOB_REQUIREMENTS>
+    - Skills: {required_skills}
+    - Experience: {jd_experience}
+    </JOB_REQUIREMENTS>
+
+    <RESUME_CONTEXT>
+    {context}
+    </RESUME_CONTEXT>
+
+    <INSTRUCTIONS>
+    - Based on the comparison, provide a `match_score` from 0 to 100.
+    - Your entire response MUST be a single, raw JSON object. Do not include explanations.
+    </INSTRUCTIONS>
+
+    {format_instructions}
+
+rag_jd_analyzer:
+  input_variables: ["context", "required_skills", "jd_experience"]
+  template: |
+    You are an expert recruitment analyst. Your task is to analyze the provided <RESUME_CONTEXT> and determine how well it matches the <JOB_REQUIREMENTS>.
+
+    <JOB_REQUIREMENTS>
+    - Required Skills: {required_skills}
+    - Required Experience: {jd_experience}
+    </JOB_REQUIREMENTS>
+
+    <RESUME_CONTEXT>
+    {context}
+    </RESUME_CONTEXT>
+
+    <INSTRUCTIONS>
+    1.  Analyze the context and requirements deeply.
+    2.  Your entire response MUST be a single, raw JSON object.
+    3.  Do not include any other text, explanations, or markdown. Start with `{{` and end with `}}`.
+    4.  If you cannot determine a value for a field, use `null` or an empty list `[]`.
+    </INSTRUCTIONS>
+
+    {format_instructions}
+
+rag_general_qa:
+  input_variables: ["context", "question"]
+  template: |
+    You are an HR assistant. Use the context to answer the question.
+    Context: {context}
+    Question: {question}
+    Answer:
+    
+    
+    
+    
+
+
+
+
+
+
+

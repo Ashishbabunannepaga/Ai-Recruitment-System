@@ -1,0 +1,120 @@
+
+column_mappings:
+  explorer_page:
+    columns:
+      Select: "Select"
+      employee_id: "Employee ID / Reference ID"
+      account_team: "Account Team"
+      project_name: "Project Team"
+      candidate_name: "Candidate Name"
+      matched_job: "Job Title"
+      score: "Score"
+      experience: "Experience"
+      location: "Location"
+      status: "Status"
+    display_order:
+      - "Select"
+      - "Employee ID / Reference ID"
+      - "Account Team"
+      - "Project Team"
+      - "Candidate Name"
+      - "Job Title"
+      - "Score"
+      - "Experience"
+      - "Location"
+      - "Status"
+
+  jd_page:
+    columns:
+      account_team: "Account Team"
+      project_name: "Project Name"
+      job_name: "Job Title"
+      designation: "Designation"
+      role: "Functional Role"
+      jd_classification: "AI Classification"
+      required_skills: "Required Skills"
+      uploaded_by_user: "Uploaded By"
+      status: "Processing Status"
+    display_order:
+      - "Account Team"
+      - "Project Name"
+      - "Job Title"
+      - "Designation"
+      - "Functional Role"
+      - "AI Classification"
+      - "Required Skills"
+      - "Uploaded By"
+      - "Processing Status"
+
+  lists_page_selected:
+    columns:
+      name: "Candidate Name"
+      job: "Job Title"
+      status: "Status"
+      uploaded_by_user: "Uploaded By"
+    display_order:
+      - "Candidate Name"
+      - "Job Title"
+      - "Status"
+      - "Uploaded By"
+
+  lists_page_not_selected:
+    columns:
+      name: "Candidate Name"
+      job: "Job Title"
+      elimination_round: "Elimination Round"
+      uploaded_by_user: "Uploaded By"
+    display_order:
+      - "Candidate Name"
+      - "Job Title"
+      - "Elimination Round"
+      - "Uploaded By"
+
+  rag_page:
+    columns:
+      Select: "Select"
+      rank: "Rank"
+      candidate_name: "Candidate Name"
+      match_score: "Match Score"
+      experience: "Experience"
+      matching_skills: "Matching Skills"
+      unmatched_skills: "Unmatched Skills"
+      summary: "AI Summary"
+      resume_id: "Resume ID"
+    display_order:
+      - "Select"
+      - "Rank"
+      - "Candidate Name"
+      - "Match Score"
+      - "Experience"
+      - "Matching Skills"
+      - "Unmatched Skills"
+      - "AI Summary"
+      - "Resume ID"
+
+  resume_page:
+    columns:
+      name: "Candidate Name"
+      employee_id: "Employee ID / Reference ID"
+      candidate_type: "Type"
+      designation: "Designation"
+      role: "Role"
+      experience_years: "Experience"
+      location: "Location"
+      technical_skills: "Top Skills"
+      uploaded_by_user: "Uploaded By"
+      status: "Status"
+    display_order:
+      - "Candidate Name"
+      - "Employee ID / Reference ID"
+      - "Type"
+      - "Designation"
+      - "Role"
+      - "Experience"
+      - "Location"
+      - "Top Skills"
+      - "Uploaded By"
+      - "Status"
+      
+      
+      

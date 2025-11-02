@@ -21,7 +21,7 @@ LLM_CONFIG = {
     # On Linux/macOS: export GOOGLE_API_KEY="YOUR_API_KEY"
     
     # <<< START OF THE FIX: Add your API key here >>>
-    "google_api_key": os.getenv("GOOGLE_API_KEY", "AIzaSyAFhT50o8uEmTHYvfdHYzFdegEevEeIt24"),
+    "google_api_key": os.getenv("GOOGLE_API_KEY", ""),
     # <<< END OF THE FIX >>>
     
     # "gemini-1.5-flash-latest" is extremely fast and capable.
@@ -38,7 +38,7 @@ LLM_CONFIG = {
 
 
 ANALYST_LLM_CONFIG = {
-    "api_key": os.getenv("GROQ_API_KEY", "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"),
+    "api_key": os.getenv("GROQ_API_KEY", ""),
     "base_url": "https://api.groq.com/openai/v1",
     "model": "llama-3.1-8b-instant" 
 }

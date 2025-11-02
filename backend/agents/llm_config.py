@@ -17,20 +17,3 @@ llm = ChatGoogleGenerativeAI(
 )
 # <<< END OF THE FIX >>>
 
-
-   
-
-# from langchain_openai import ChatOpenAI
-# from config import LLM_CONFIG
-
-# # --- THIS IS THE FIX: Reverting to your original Ollama proxy configuration ---
-# # This configuration treats your internal Ollama endpoint as an OpenAI-compatible server.
-# llm = ChatOpenAI(
-#     api_key=LLM_CONFIG["api_key"],
-#     base_url=LLM_CONFIG["base_url"],
-#     model=LLM_CONFIG["model"],
-#     temperature=0,
-#     request_timeout=300,
-#     max_retries=2
-# )
-
